@@ -1,0 +1,360 @@
+# OpenCart Test Plan and Test Cases
+
+## 1. Introduction
+
+**Purpose:**
+This document outlines the comprehensive QA strategy for OpenCart, including test scenarios, detailed test cases, and supporting processes. The objective is to validate the functionality, usability, performance, and security of the OpenCart eCommerce platform (https://www.opencart.com).
+
+## 2. Scope
+
+**In-Scope:**
+- User management (registration, login, profile)
+- Product catalog and search
+- Shopping cart and checkout
+- Order and payment processing
+- Admin management: products, customers, orders
+- Multi-store/currency/language support
+- SEO and marketing features
+- Security and performance
+
+**Out-of-Scope:**
+- Third-party gateway internals
+- Features managed outside OpenCart (e.g. ERP/CRM)
+
+## 3. Roles and Responsibilities
+
+| Role            | Name    | Responsibilities                   |
+|-----------------|---------|-----------------------------------|
+| QA Engineer     | [Name]  | Write/execute test cases, log bugs |
+| QA Lead         | [Name]  | Review, sign-off, monitor cycles   |
+| Project Manager | [Name]  | Coordinate team, milestone sign-off|
+
+## 4. Quality Objectives
+
+- 95%+ pass rate for functional scenarios
+- No open high/critical defects on release
+- Meets PCI DSS, accessibility, and regulatory standards
+- Page load time <2 seconds on key user flows
+- All major browsers and mobile platforms supported
+
+## 5. Test Scenarios
+
+| ScenarioID | Scenario                               | Acceptance Criteria                              |
+|------------|----------------------------------------|--------------------------------------------------|
+| TS-001     | User Registration and Authentication   | Successful registration, login, password recovery|
+| TS-002     | Product Catalog and Search             | Category navigation, accurate search and filter  |
+| TS-003     | Shopping Cart and Wishlist Management  | Add/remove items, cart calculations, persistent  |
+| TS-004     | Checkout and Payment Processing        | Smooth checkout, payment validation, confirmation|
+| TS-005     | Multi-Store and Internationalization   | Currency/language switching, catalog separation  |
+
+## 6. Test Case Template
+
+**Test Case Format:**
+- Test Case ID: [TC-XXX]
+- Test Case Title: [Descriptive name]
+- Priority: [High/Medium/Low]
+- Test Type: [Functional/Security/Performance]
+- Preconditions: [Required setup]
+- Test Steps: [Numbered actions]
+- Expected Result: [What should happen]
+- Test Data: [Required data]
+- Environment: [Browser/Device requirements]
+
+## 7. Sample Test Cases
+
+### TC-001: User Registration with Valid Data
+**ID:** TC-001
+**Title:** Verify successful user registration with valid information
+**Priority:** High
+**Type:** Functional
+**Scenario Link:** TS-001
+
+**Preconditions:**
+- OpenCart website is accessible
+- Registration page is functional
+- Test email account available
+
+**Test Steps:**
+1. Navigate to OpenCart homepage (https://www.opencart.com)
+   Expected: Homepage loads successfully with all elements visible
+
+2. Click on "Register" or "My Account" → "Register" link
+   Expected: User registration page displays with all required fields
+
+3. Fill in registration form with valid data:
+   - First Name: "Test"
+   - Last Name: "User"
+   - Email: "testuser@example.com"
+   - Telephone: "1234567890"
+   - Password: "SecurePass123"
+   - Confirm Password: "SecurePass123"
+   Expected: All fields accept input without validation errors
+
+4. Check "Privacy Policy" agreement checkbox
+   Expected: Checkbox is selected and form validation passes
+
+5. Click "Continue" button
+   Expected: Registration successful message displayed, user redirected to account page
+
+**Test Data:** Valid user registration data set
+**Environment:** Chrome, Firefox, Safari browsers
+
+### TC-002: Product Search Functionality
+**ID:** TC-002
+**Title:** Verify product search returns accurate results
+**Priority:** High
+**Type:** Functional
+**Scenario Link:** TS-002
+
+**Test Steps:**
+1. Navigate to OpenCart store homepage
+   Expected: Homepage displays with search bar visible
+
+2. Enter "iPhone" in search field
+   Expected: Search suggestions appear (if enabled)
+
+3. Click search button or press Enter
+   Expected: Search results page displays with relevant iPhone products
+
+4. Verify search results contain:
+   - Product names matching "iPhone"
+   - Product images display correctly
+   - Price information shown
+   - "Add to Cart" buttons present
+   Expected: All iPhone products shown with complete information
+
+**Environment:** All supported browsers
+
+### TC-003: Add Product to Shopping Cart
+**ID:** TC-003
+**Title:** Verify product successfully added to shopping cart
+**Priority:** High
+**Type:** Functional
+**Scenario Link:** TS-003
+
+**Test Steps:**
+1. Navigate to any product detail page
+   Expected: Product page loads with "Add to Cart" button
+
+2. Select product options (if applicable):
+   - Size, color, quantity, etc.
+   Expected: Options selected successfully without errors
+
+3. Set quantity to "2"
+   Expected: Quantity field updates to show "2"
+
+4. Click "Add to Cart" button
+   Expected: Success message displayed, cart counter updates
+
+5. Click shopping cart icon/link
+   Expected: Shopping cart page shows added product with correct details
+
+**Environment:** Desktop and mobile browsers
+
+### TC-004: Complete Checkout Process
+**ID:** TC-004
+**Title:** Verify complete order placement workflow
+**Priority:** High
+**Type:** Functional
+**Scenario Link:** TS-004
+
+**Test Steps:**
+1. Navigate to shopping cart and click "Checkout"
+   Expected: Checkout page loads with billing address section
+
+2. Fill in billing address information
+   Expected: Address form accepts all data, validates required fields
+
+3. Select shipping method
+   Expected: Available shipping options displayed with costs
+
+4. Select payment method (e.g., Credit Card)
+   Expected: Payment form displays with secure fields
+
+5. Enter test payment details and confirm order
+   Expected: Order processing, confirmation page displays with order number
+
+6. Verify confirmation email received
+   Expected: Order confirmation email sent to registered email address
+
+**Environment:** SSL-enabled test environment
+
+### TC-005: Admin Product Management
+**ID:** TC-005
+**Title:** Verify admin can successfully add new product
+**Priority:** High
+**Type:** Functional
+
+**Test Steps:**
+1. Navigate to Catalog → Products in admin panel
+   Expected: Products listing page displays
+
+2. Click "Add New" button
+   Expected: Product creation form opens
+
+3. Fill in product details and save
+   Expected: Product saved successfully
+
+4. Verify new product appears in frontend store
+   Expected: New product visible in appropriate category
+
+**Environment:** Admin panel access required
+
+## 8. Security Test Cases
+
+### TC-006: SQL Injection Prevention
+**ID:** TC-006
+**Title:** Verify application prevents SQL injection attacks
+**Priority:** High
+**Type:** Security
+
+**Test Steps:**
+1. Navigate to product search field
+2. Enter SQL injection payload: '; DROP TABLE products; --
+3. Submit search query
+   Expected: No database error, search returns safe results
+
+4. Test login form with SQL injection patterns
+   Expected: Login fails securely, no database access granted
+
+**Environment:** Security testing environment
+
+## 9. Performance Test Cases
+
+### TC-007: Page Load Performance Testing
+**ID:** TC-007
+**Title:** Verify page load times meet performance requirements
+**Priority:** Medium
+**Type:** Performance
+
+**Test Steps:**
+1. Use JMeter to simulate 10 concurrent users
+2. Measure homepage load time
+   Expected: Homepage loads in <2 seconds average
+
+3. Measure product page load time
+   Expected: Product pages load in <3 seconds average
+
+4. Test shopping cart page performance
+   Expected: Cart operations complete in <1 second
+
+**Environment:** Load testing environment
+
+## 10. Test Execution Summary
+
+| Test Type     | Total Cases | Executed | Passed | Failed | Blocked |
+|---------------|-------------|----------|--------|--------|---------|
+| Functional    | [XX]        | [XX]     | [XX]   | [XX]   | [XX]    |
+| Security      | [XX]        | [XX]     | [XX]   | [XX]   | [XX]    |
+| Performance   | [XX]        | [XX]     | [XX]   | [XX]   | [XX]    |
+| **Total**     | [XX]        | [XX]     | [XX]   | [XX]   | [XX]    |
+
+## 11. Defect Report Template
+
+**Bug Report Format:**
+- Issue Type: Bug
+- Summary: [Brief description of the defect]
+- Priority: [Blocker/Critical/Major/Minor]
+- Severity: [High/Medium/Low]
+
+**Environment:**
+- OS: [Windows 10/macOS/Linux]
+- Browser: [Chrome/Firefox/Safari]
+- OpenCart Version: [X.X.X]
+
+**Steps to Reproduce:**
+1. [Step 1]
+2. [Step 2]
+3. [Step 3]
+
+**Expected Result:** [What should happen]
+**Actual Result:** [What actually happened]
+
+**Attachments:** [Screenshots, logs, videos]
+**Test Case Reference:** [TC-XXX]
+
+## 12. Entry and Exit Criteria
+
+**Entry Criteria:**
+- Test environment setup and configuration complete
+- Test data prepared and validated
+- All required test tools and accounts configured
+- Build deployed and smoke testing passed
+
+**Exit Criteria:**
+- All planned test cases executed
+- Critical and high priority defects resolved
+- System performance meets requirements
+- Security vulnerabilities addressed
+- User acceptance testing completed successfully
+
+## 13. Risk Assessment
+
+**Technical Risks:**
+- Database performance issues under load
+- Security vulnerabilities in payment processing
+- Cross-browser compatibility issues
+
+**Project Risks:**
+- Resource availability constraints
+- Environment stability issues
+- Timeline pressures affecting test coverage
+
+**Mitigation Strategies:**
+- Regular performance monitoring and optimization
+- Security scanning and penetration testing
+- Cross-browser testing automation
+- Backup resource planning
+- Alternative environment preparation
+
+## 14. Test Tools and Resources
+
+**Testing Tools:**
+- Bug Tracking: Jira, TestRail
+- Performance Testing: JMeter, LoadRunner
+- Security Testing: OWASP ZAP, Burp Suite
+- Browser Testing: Selenium WebDriver
+- Database Testing: MySQL Workbench
+
+**Documentation Tools:**
+- Test Case Management: TestRail, qTest
+- Screenshot Capture: Snagit, LightShot
+- Report Generation: Microsoft Office, Google Workspace
+
+## 15. Deliverables Checklist
+
+- [ ] Test Plan document completed
+- [ ] Test scenarios documented and reviewed
+- [ ] Test cases created with detailed steps
+- [ ] Test execution logs maintained
+- [ ] Defect reports filed and tracked
+- [ ] Test evidence collected (screenshots, logs)
+- [ ] Performance test results documented
+- [ ] Security assessment completed
+- [ ] Final test summary report generated
+- [ ] Stakeholder sign-off obtained
+
+## 16. Approval and Sign-off
+
+**Test Plan Approval:**
+- QA Lead: _________________ Date: _________
+- Project Manager: _________ Date: _________
+- Development Lead: ________ Date: _________
+
+**Test Execution Sign-off:**
+- QA Engineer: _____________ Date: _________
+- QA Lead: _________________ Date: _________
+- Project Manager: _________ Date: _________
+
+---
+
+**Document Information:**
+- Document Version: 1.0
+- Created Date: October 3, 2025
+- Last Modified: October 3, 2025
+- Document Owner: QA Team
+- Review Cycle: Every Sprint/Release
+
+---
+
+**End of Document**
